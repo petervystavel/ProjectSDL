@@ -21,3 +21,10 @@ Vector2 Drawable::GetPosition(Vector2 anchor) const
 {
 	return m_position + m_size * anchor;
 }
+
+void Drawable::Move(Vector2 translation)
+{
+	m_position = m_position + translation;
+
+}
+

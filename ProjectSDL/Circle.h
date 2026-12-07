@@ -14,3 +14,5 @@ public:
 	void Draw(SDL_Renderer* renderer) override;
 };
 
+bool Intersects(const Circle* c1, const Circle* c2);
+

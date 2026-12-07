@@ -16,6 +16,7 @@ public:
 	void SetColor(Color color);
 	void SetPosition(Vector2 position, Vector2 anchor = {0.5f, 0.5f} );
 	Vector2 GetPosition(Vector2 anchor = { 0.5f, 0.5f }) const;
+	void Move(Vector2 translation); 
 
 	const Vector2& GetSize() const { return m_size; }
 

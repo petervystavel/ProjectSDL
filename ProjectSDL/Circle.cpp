@@ -22,3 +22,13 @@ void Circle::Draw(SDL_Renderer* renderer)
 		SDL_RenderLine(renderer, p1.x, p1.y, p2.x, p2.y);
 	}
 }
+
+bool Intersects(const Circle* c1, const Circle* c2)
+{
+	Vector2 translation = c1->GetPosition() - c2->GetPosition();
+
+	float distance = translation.GetDistance();
+	float radius = c1->GetRadius() + c2->GetRadius();
+
+	return distance <= radius;
+}

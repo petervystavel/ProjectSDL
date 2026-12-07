@@ -28,17 +28,22 @@ int main(int argc, char* argv[])
 
 	Vector2 center = { WIDTH / 2, HEIGHT / 2 };
 
-	std::vector<Drawable*> drawables;
-	
-	
+	Circle* player = new Circle(20);
+	Circle* circle = new Circle(20, { 255,0,0,255 });
+	circle->SetPosition(center);
 
+	std::vector<Drawable*> drawables;
+	drawables.push_back(player);
+	drawables.push_back(circle);
 	bool running = true;
-	bool keyPressed = false;
-	bool rectPressed = false;
-	bool circlePressed = false;
+
+	Vector2 move = { 0,0 };
+
+	Color c1 = { 255, 0, 0, 255 };
+	Color c2 = { 0, 255, 0,255 };
+
 	while (running)
 	{
-
 		//Event ======
 		SDL_Event event;
 		while (SDL_PollEvent(&event))
@@ -53,94 +58,74 @@ int main(int argc, char* argv[])
 					running = false;
 				}
 
-				if (event.key.key == SDLK_A)
+				if (event.key.repeat == false)
 				{
-					if (event.key.repeat == false)
+					if (event.key.key == SDLK_Z)
 					{
-						SDL_Log("La touche A vient d'etre pressee");
-						keyPressed = true;
+						move.y -= 10;
 					}
 
-				}
+					if (event.key.key == SDLK_Q)
+					{
+						move.x -= 10;
+					}
 
-				if (event.key.key == SDLK_R)
-				{
-					rectPressed = true;
-				}
+					if (event.key.key == SDLK_S)
+					{
+						move.y += 10;
+					}
 
-				if (event.key.key == SDLK_C)
-				{
-					circlePressed = true;
+					if (event.key.key == SDLK_D)
+					{
+						move.x += 10;
+					}
 				}
 			}
-
-			
 
 			if (event.type == SDL_EVENT_KEY_UP)
 			{
-				if (event.key.key == SDLK_A)
+				if (event.key.key == SDLK_Z)
 				{
-					SDL_Log("La touche A vient d'etre relachee");
-					keyPressed = false;
+					move.y += 10;
 				}
 
-
-				if (event.key.key == SDLK_R)
+				if (event.key.key == SDLK_Q)
 				{
-					rectPressed = false;
+					move.x += 10;
 				}
 
-			}
-
-			if (event.type == SDL_EVENT_MOUSE_BUTTON_DOWN)
-			{
-				if (event.button.button == SDL_BUTTON_LEFT)
+				if (event.key.key == SDLK_S)
 				{
-		
+					move.y -= 10;
+				}
 
-					if (rectPressed)
-					{
-						SDL_Log("Le clique gauche vient d'etre presse");
-						Rectangle* rect = new Rectangle({ 50,100}, { 255, 0, 0, 255 });
-						Vector2 mousePos;
-						mousePos.x = event.button.x;
-						mousePos.y = event.button.y;
-						rect->SetPosition(mousePos);
-						drawables.push_back(rect);
-					}
-
-					if (circlePressed)
-					{
-						SDL_Log("Le clique gauche vient d'etre presse");
-						Circle* circle = new Circle(15.f, { 255, 0, 0, 255 });
-						Vector2 mousePos;
-						mousePos.x = event.button.x;
-						mousePos.y = event.button.y;
-						circle->SetPosition(mousePos);
-						drawables.push_back(circle);
-					}
+				if (event.key.key == SDLK_D)
+				{
+					move.x -= 10;
 				}
 			}
-
-			if (event.type == SDL_EVENT_MOUSE_BUTTON_UP) {
-				if (event.button.button = SDL_BUTTON_LEFT) {
-					SDL_Log("Le clique gauche vient d'etre relache");
-				}
-			}
-
-			
 		}
-
 
 		//Update =====
-		//CODE HERE
-		if (keyPressed)
+		circle->Move({ 0, 5 });
+		Vector2 position = circle->GetPosition({ 0, 0 });
+		if (position.y > HEIGHT)
 		{
-			SDL_Log("La touche A est maintenue");
+			circle->SetPosition({ position.x, 0 }, { 0, 1 });
 		}
 
+		player->Move(move);
 
-
+		if (Intersects(circle, player))
+		{
+			circle->SetColor(c2);
+			player->SetColor(c2);
+		}
+		else 
+		{
+			circle->SetColor(c1);
+			player->SetColor(c1);
+		}
 		//Draw =======
 
 		// 1 Clear

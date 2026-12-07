@@ -41,5 +41,7 @@ struct Vector2
         return { x * scalar, y * scalar };
     }
 
+    float GetDistance() const;
+
     static float Dot(const Vector2 v1, const Vector2 v2);
 };
